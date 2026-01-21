@@ -186,18 +186,28 @@ describe('utils', () => {
     });
   });
 
-  describe('isEmitter', () => {
+  describe('extendsEventEmitter', () => {
     it('should return true on most modules', () => {
-      expect(utils.isEmitter({ name: 'app', type: 'Module', events: [1] } as any)).toEqual(true);
+      expect(utils.extendsEventEmitter({ name: 'app', type: 'Module', events: [1] } as any)).toEqual(true);
     });
 
     it('should return false for specific non-emitter modules', () => {
       expect(
-        utils.isEmitter({
+        utils.extendsEventEmitter({
           name: 'menuitem',
           type: 'Class',
           instanceEvents: [],
           instanceMethods: [],
+        } as any),
+      ).toEqual(false);
+    });
+
+    it('should specifically return false for the process module', () => {
+      expect(
+        utils.extendsEventEmitter({
+          name: 'process',
+          type: 'Module',
+          events: [{ name: 'loaded' }]
         } as any),
       ).toEqual(false);
     });

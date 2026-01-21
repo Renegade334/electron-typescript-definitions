@@ -56,11 +56,14 @@ export const generateModuleDeclaration = (
       let extendsInfo = '';
       if (module.extends) {
         extendsInfo = ` extends ${module.extends}`;
+      } else if (module.name === 'process') {
+        // We augment the existing @types/node Process interface, which already has
+        // its own `extends` clause.
       } else if (
-        utils.isEmitter(module) ||
+        utils.extendsEventEmitter(module) ||
         (isStaticVersion &&
           instanceModuleForStaticVersion &&
-          utils.isEmitter(instanceModuleForStaticVersion))
+          utils.extendsEventEmitter(instanceModuleForStaticVersion))
       ) {
         extendsInfo = ` extends ${isClass ? 'NodeEventEmitter' : 'NodeJS.EventEmitter'}`;
       }

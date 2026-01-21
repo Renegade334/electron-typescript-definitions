@@ -267,10 +267,18 @@ export const paramify = (paramName: string) => {
   }
   return paramName;
 };
-export const isEmitter = (doc: ParsedDocumentationResult[0]) => {
-  // Is a module, has events, is an eventemitter
-  if (doc.type === 'Module' && doc.events.length) {
-    return true;
+export const extendsEventEmitter = (doc: ParsedDocumentationResult[0]) => {
+  if (doc.type === 'Module') {
+    // The process module is a special case: because we're augmenting the @types/node interface,
+    // we don't add our own `extends` clause
+    if (doc.name === 'process') {
+      return false;
+    }
+
+    // Otherwise, is a module, has events, is an eventemitter
+    if (doc.events.length) {
+      return true;
+    }
   }
 
   // Is a class, has instance events, is an eventemitter
